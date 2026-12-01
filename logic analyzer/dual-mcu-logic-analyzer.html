@@ -57,7 +57,7 @@
     <!-- Project Hero Section -->
     <header class="pt-32 pb-16 px-4 border-b border-slate-800 bg-dark">
         <div class="max-w-4xl mx-auto">
-            <div class="flex flex-wrap items-center mb-4">
+            <div class="flex items-center mb-4">
                 <i class="fas fa-wave-square text-4xl text-accent mr-4"></i>
                 <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight">Dual-MCU Logic Analyzer &amp; Signal Generator</h1>
             </div>
@@ -108,7 +108,7 @@
 
 <!-- 2. TWO SCREEN PICTURES (OLED & ST7735 TFT) -->
 <section>
-    <h2 class="text-2xl font-bold text-white mb-6 flex flex-wrap items-center">
+    <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
         <span class="text-accent font-mono mr-3">02b.</span> Display &amp; Telemetry Captures
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -257,8 +257,8 @@
 
             <!-- Media Placeholder 2  -->
 <div class="w-full bg-dark border border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xl overflow-hidden">
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-800 pb-3">
-        <div class="flex flex-wrap items-center space-x-2">
+    <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+        <div class="flex items-center space-x-2">
             <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
             <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
             <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
@@ -485,54 +485,4 @@
             <!-- CH0: I2C SDA -->
             <line x1="380" y1="166" x2="574" y2="166" stroke="#facc15" stroke-width="2.2" marker-end="url(#arrow-yellow)"/>
             <rect x="424" y="154" width="112" height="22" rx="4" fill="#0f172a" stroke="#facc15" stroke-width="1"/>
-            <text x="480" y="169" text-anchor="middle" fill="#facc15" font-size="10" font-weight="bold">CH0: I2C SDA</text>
-
-            <!-- CH1: I2C SCL -->
-            <line x1="380" y1="226" x2="574" y2="226" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
-            <rect x="424" y="214" width="112" height="22" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/>
-            <text x="480" y="229" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="bold">CH1: I2C SCL</text>
-
-            <!-- CH2: PWM OUT -->
-            <line x1="380" y1="286" x2="574" y2="286" stroke="#4ade80" stroke-width="2.2" marker-end="url(#arrow-green)"/>
-            <rect x="424" y="274" width="112" height="22" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="1"/>
-            <text x="480" y="289" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="bold">CH2: PWM OUT</text>
-
-            <!-- CH3: UART TX0 -->
-            <line x1="380" y1="346" x2="574" y2="346" stroke="#e879f9" stroke-width="2.2" marker-end="url(#arrow-magenta)"/>
-            <rect x="424" y="334" width="112" height="22" rx="4" fill="#0f172a" stroke="#e879f9" stroke-width="1"/>
-            <text x="480" y="349" text-anchor="middle" fill="#e879f9" font-size="10" font-weight="bold">CH3: UART TX0</text>
-
-            <!-- COMMON GROUND REFERENCE -->
-            <line x1="380" y1="422" x2="580" y2="422" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
-            <rect x="418" y="411" width="124" height="20" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
-            <text x="480" y="424" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="bold">COMMON GND</text>
-
-            <!-- Bottom Legend / Telemetry Footer Bar -->
-            <rect x="32" y="472" width="896" height="52" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
-            <circle cx="56" cy="498" r="5" fill="#facc15"/>
-            <text x="68" y="502" fill="#cbd5e1" font-size="10">CH0: I2C SDA (0x3C)</text>
-
-            <circle cx="220" cy="498" r="5" fill="#22d3ee"/>
-            <text x="232" y="502" fill="#cbd5e1" font-size="10">CH1: I2C SCL</text>
-
-            <circle cx="360" cy="498" r="5" fill="#4ade80"/>
-            <text x="372" y="502" fill="#cbd5e1" font-size="10">CH2: LEDC PWM (500Hz–5kHz)</text>
-
-            <circle cx="575" cy="498" r="5" fill="#e879f9"/>
-            <text x="587" y="502" fill="#cbd5e1" font-size="10">CH3: UART TX0 (8N1)</text>
-
-            <text x="912" y="502" text-anchor="end" fill="#64748b" font-size="10">ATOMIC READ: GPIO.in &gt;&gt; 4</text>
-        </svg>
-    </div>
-</div>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm">
-        <p>&copy; 2026 Olusegun Israel Olajire. Built with HTML &amp; Tailwind CSS.</p>
-    </footer>
-
-</body>
-</html>
+            <text x="480" y="16
