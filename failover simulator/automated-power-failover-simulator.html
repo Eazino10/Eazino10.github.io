@@ -41,7 +41,7 @@
     <!-- Navigation -->
     <nav class="fixed w-full z-50 bg-darker/90 backdrop-blur-md border-b border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
+            <div class="flex flex-wrap items-center justify-between gap-4 min-h-16 py-2">
                 <div class="flex-shrink-0">
                     <a href="index.html" class="text-slate-400 hover:text-white font-medium flex items-center transition-colors">
                         <i class="fas fa-arrow-left mr-2 text-accent"></i> Back to Portfolio
@@ -57,8 +57,8 @@
     <!-- Project Hero Section -->
     <header class="pt-32 pb-16 px-4 border-b border-slate-800 bg-dark">
         <div class="max-w-4xl mx-auto">
-            <div class="flex items-center mb-4">
-                <i class="fas fa-bolt text-4xl text-accent mr-4"></i>
+            <div class="flex flex-wrap items-center gap-4 mb-4">
+                <i class="fas fa-bolt text-4xl text-accent"></i>
                 <h1 class="text-3xl md:text-5xl font-bold text-white tracking-tight">Automated Power Failover Simulator</h1>
             </div>
             <p class="text-xl text-slate-400 mt-4 leading-relaxed max-w-3xl">
@@ -71,6 +71,14 @@
                 <span class="bg-slate-800 text-slate-300 border border-slate-700 px-3 py-1 rounded-full text-sm font-mono">5V Relay Module</span>
                 <span class="bg-slate-800 text-slate-300 border border-slate-700 px-3 py-1 rounded-full text-sm font-mono">C/C++</span>
             </div>
+            <div class="flex flex-wrap items-center gap-3 mt-6">
+                <a href="#schematic" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-lg text-sm font-mono transition-colors">
+                    <i class="fas fa-project-diagram mr-2 text-accent"></i>Schematic
+                </a>
+                <a href="#firmware" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2 rounded-lg text-sm font-mono transition-colors">
+                    <i class="fas fa-code mr-2 text-accent"></i>Firmware Source
+                </a>
+            </div>
         </div>
     </header>
 
@@ -80,8 +88,8 @@
 
             <!-- Project Overview -->
             <section>
-                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
-                    <span class="text-accent font-mono mr-3">01.</span> Project Overview
+                <h2 class="text-2xl font-bold text-white mb-6 flex flex-wrap items-center gap-2">
+                    <span class="text-accent font-mono mr-1">01.</span> Project Overview
                 </h2>
                 <div class="prose prose-invert max-w-none text-slate-400 leading-relaxed">
                     <p>
@@ -95,16 +103,16 @@
 
             <!-- Media Placeholder 1 -->
             <div class="rounded-xl overflow-hidden border border-slate-700 shadow-xl bg-dark">
-        <img src="failover-setup.jpg" alt="Automated Power Failover Simulator Hardware Assembly" class="w-full h-auto object-cover">
-        <p class="text-center text-slate-400 text-sm py-3 font-mono bg-slate-900/80 border-t border-slate-800">
-        Figure 1: Dual-Node ESP32-S3 & ESP32-C3 Hardware Assembly
-        </p>
+                <img src="failover-setup.jpg" alt="Automated Power Failover Simulator Hardware Assembly" class="w-full h-auto object-cover">
+                <p class="text-center text-slate-400 text-sm py-3 font-mono bg-slate-900/80 border-t border-slate-800">
+                    Figure 1: Dual-Node ESP32-S3 &amp; ESP32-C3 Hardware Assembly
+                </p>
             </div>
 
             <!-- Architecture & Hardware -->
             <section>
-                <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
-                    <span class="text-accent font-mono mr-3">02.</span> System Architecture & Hardware Pinouts
+                <h2 class="text-2xl font-bold text-white mb-6 flex flex-wrap items-center gap-2">
+                    <span class="text-accent font-mono mr-1">02.</span> System Architecture &amp; Hardware Pinouts
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="bg-dark p-6 rounded-lg border border-slate-800">
@@ -141,22 +149,22 @@
             <!-- Communication & Software -->
             <section class="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <div>
-                    <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
-                        <span class="text-accent font-mono mr-3">03.</span> Failover Logic
+                    <h2 class="text-2xl font-bold text-white mb-6 flex flex-wrap items-center gap-2">
+                        <span class="text-accent font-mono mr-1">03.</span> Failover Logic
                     </h2>
                     <p class="text-slate-400 leading-relaxed">
                         The monitor node polls the digital input pin continuously. When grounded, it packages a boolean state change into an ESP-NOW broadcast payload. The actuator node receives this packet asynchronously via interrupt callbacks and toggles the relay state to simulate backup generator engagement.
                     </p>
                 </div>
                 <div>
-                    <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
-                        <span class="text-accent font-mono mr-3">04.</span> Software & Core Stack
+                    <h2 class="text-2xl font-bold text-white mb-6 flex flex-wrap items-center gap-2">
+                        <span class="text-accent font-mono mr-1">04.</span> Software &amp; Core Stack
                     </h2>
                     <p class="text-slate-400 leading-relaxed mb-4">
                         Written in <strong>C++</strong> for the Arduino IDE, utilizing modern ESP32 board support packages and display libraries.
                     </p>
                     <ul class="space-y-2 text-slate-400">
-                        <li><i class="fas fa-check text-accent mr-2"></i> Adafruit GFX & SSD1306 driver integration.</li>
+                        <li><i class="fas fa-check text-accent mr-2"></i> Adafruit GFX &amp; SSD1306 driver integration.</li>
                         <li><i class="fas fa-check text-accent mr-2"></i> Modern ESP32 core callback signature support (<code class="font-mono text-accent bg-slate-800 px-1 py-0.5 rounded">esp_now_recv_info</code>).</li>
                         <li><i class="fas fa-check text-accent mr-2"></i> Event-driven actuator state machine.</li>
                     </ul>
@@ -165,16 +173,16 @@
 
             <!-- Challenges & Solutions -->
             <section>
-                <h2 class="text-2xl font-bold text-white mb-8 flex items-center">
-                    <span class="text-accent font-mono mr-3">05.</span> Engineering Challenges & Solutions
+                <h2 class="text-2xl font-bold text-white mb-8 flex flex-wrap items-center gap-2">
+                    <span class="text-accent font-mono mr-1">05.</span> Engineering Challenges &amp; Solutions
                 </h2>
                 
                 <div class="space-y-8">
                     <!-- Challenge 1 -->
                     <div class="bg-dark p-6 md:p-8 rounded-xl border border-slate-800 relative overflow-hidden group">
                         <div class="absolute top-0 left-0 w-1 h-full bg-accent/50 group-hover:bg-accent transition-colors"></div>
-                        <h3 class="text-xl font-bold text-white mb-3 flex items-center">
-                            <i class="fas fa-code text-accent mr-3"></i> 
+                        <h3 class="text-xl font-bold text-white mb-3 flex flex-wrap items-center gap-2">
+                            <i class="fas fa-code text-accent mr-1"></i> 
                             Modern ESP32 Core API Compatibility
                         </h3>
                         <p class="text-slate-400 mb-4 leading-relaxed">
@@ -191,8 +199,8 @@
                     <!-- Challenge 2 -->
                     <div class="bg-dark p-6 md:p-8 rounded-xl border border-slate-800 relative overflow-hidden group">
                         <div class="absolute top-0 left-0 w-1 h-full bg-accent/50 group-hover:bg-accent transition-colors"></div>
-                        <h3 class="text-xl font-bold text-white mb-3 flex items-center">
-                            <i class="fas fa-bolt text-accent mr-3"></i> 
+                        <h3 class="text-xl font-bold text-white mb-3 flex flex-wrap items-center gap-2">
+                            <i class="fas fa-bolt text-accent mr-1"></i> 
                             Simulating Clean Grid Dropouts
                         </h3>
                         <p class="text-slate-400 mb-4 leading-relaxed">
@@ -209,273 +217,274 @@
             </section>
 
             <!-- Automated Power Failover Simulator — SVG Schematic Diagram -->
-<div class="w-full bg-dark border border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xl overflow-hidden">
-    <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
-        <div class="flex items-center space-x-2">
-            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
-            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
-            <span class="font-mono text-xs text-slate-400 ml-2">schematic_power_failover_scada.svg</span>
-        </div>
-        <span class="font-mono text-xs text-accent bg-slate-900 px-2.5 py-1 rounded border border-slate-700">ESP-NOW + UART SCADA</span>
-    </div>
+            <div id="schematic" class="w-full bg-dark border border-slate-800 rounded-xl p-4 sm:p-6 shadow-2xl overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-slate-800 pb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                        <span class="font-mono text-xs text-slate-400 ml-1">schematic_power_failover_scada.svg</span>
+                    </div>
+                    <span class="font-mono text-xs text-accent bg-slate-900 px-2.5 py-1 rounded border border-slate-700">ESP-NOW + UART SCADA</span>
+                </div>
 
-    <div class="w-full overflow-x-auto">
-        <svg viewBox="0 0 960 560" class="w-full h-auto min-w-[760px] font-mono select-none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <!-- Subtle Engineering Blueprint Grid -->
-                <pattern id="grid-failover" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.5"/>
-                </pattern>
-                <!-- Arrowhead Markers -->
-                <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15"/>
-                </marker>
-                <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
-                </marker>
-                <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
-                </marker>
-                <marker id="arrow-magenta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e879f9"/>
-                </marker>
-                <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
-                </marker>
-            </defs>
+                <div class="w-full overflow-x-auto">
+                    <svg viewBox="0 0 960 560" class="w-full h-auto min-w-[760px] font-mono select-none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Subtle Engineering Blueprint Grid -->
+                            <pattern id="grid-failover" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.5"/>
+                            </pattern>
+                            <!-- Arrowhead Markers -->
+                            <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15"/>
+                            </marker>
+                            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+                            </marker>
+                            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+                            </marker>
+                            <marker id="arrow-magenta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e879f9"/>
+                            </marker>
+                            <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+                            </marker>
+                        </defs>
 
-            <!-- Background Canvas -->
-            <rect width="960" height="560" rx="8" fill="#020617"/>
-            <rect width="960" height="560" rx="8" fill="url(#grid-failover)"/>
+                        <!-- Background Canvas -->
+                        <rect width="960" height="560" rx="8" fill="#020617"/>
+                        <rect width="960" height="560" rx="8" fill="url(#grid-failover)"/>
 
-            <!-- Section Zone Boxes -->
-            <rect x="16" y="16" width="356" height="444" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <text x="32" y="38" fill="#64748b" font-size="11" font-weight="bold" letter-spacing="1.5">NODE 1: GRID TRANSPONDER</text>
+                        <!-- Section Zone Boxes -->
+                        <rect x="16" y="16" width="356" height="444" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 4"/>
+                        <text x="32" y="38" fill="#64748b" font-size="11" font-weight="bold" letter-spacing="1.5">NODE 1: GRID TRANSPONDER</text>
 
-            <rect x="394" y="16" width="212" height="444" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <text x="410" y="38" fill="#64748b" font-size="11" font-weight="bold" letter-spacing="1.5">NODE 2: SCADA MASTER</text>
+                        <rect x="394" y="16" width="212" height="444" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 4"/>
+                        <text x="410" y="38" fill="#64748b" font-size="11" font-weight="bold" letter-spacing="1.5">NODE 2: SCADA MASTER</text>
 
-            <rect x="628" y="16" width="316" height="444" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 4"/>
-            <text x="644" y="38" fill="#64748b" font-size="11" font-weight="bold" letter-spacing="1.5">NODE 3: TRANSFER ACTUATOR</text>
+                        <rect x="628" y="16" width="316" height="444" rx="10" fill="#0f172a" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 4"/>
+                        <text x="644" y="38" fill="#64748b" font-size="11" font-weight="bold" letter-spacing="1.5">NODE 3: TRANSFER ACTUATOR</text>
 
-            <!-- ==================== NODE 1 PERIPHERAL: GRID SENSOR / FAULT SIM ==================== -->
-            <g transform="translate(28, 70)">
-                <rect width="144" height="126" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-                <rect width="144" height="24" rx="5" fill="#1e293b"/>
-                <text x="10" y="16" fill="#f8fafc" font-size="11" font-weight="bold">GRID SENSE / SIM</text>
+                        <!-- ==================== NODE 1 PERIPHERAL: GRID SENSOR / FAULT SIM ==================== -->
+                        <g transform="translate(28, 70)">
+                            <rect width="144" height="126" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                            <rect width="144" height="24" rx="5" fill="#1e293b"/>
+                            <text x="10" y="16" fill="#f8fafc" font-size="11" font-weight="bold">GRID SENSE / SIM</text>
 
-                <text x="10" y="46" fill="#facc15" font-size="10">LDR / V-DIV</text>
-                <circle cx="144" cy="42" r="3.5" fill="#facc15"/>
+                            <text x="10" y="46" fill="#facc15" font-size="10">LDR / V-DIV</text>
+                            <circle cx="144" cy="42" r="3.5" fill="#facc15"/>
 
-                <text x="10" y="72" fill="#94a3b8" font-size="10">FAULT BTN</text>
-                <circle cx="144" cy="68" r="3.5" fill="#94a3b8"/>
+                            <text x="10" y="72" fill="#94a3b8" font-size="10">FAULT BTN</text>
+                            <circle cx="144" cy="68" r="3.5" fill="#94a3b8"/>
 
-                <text x="10" y="98" fill="#4ade80" font-size="10">STATUS LED</text>
-                <circle cx="144" cy="94" r="3.5" fill="#4ade80"/>
+                            <text x="10" y="98" fill="#4ade80" font-size="10">STATUS LED</text>
+                            <circle cx="144" cy="94" r="3.5" fill="#4ade80"/>
 
-                <text x="10" y="118" fill="#64748b" font-size="9">Grid Health Telemetry</text>
-            </g>
+                            <text x="10" y="118" fill="#64748b" font-size="9">Grid Health Telemetry</text>
+                        </g>
 
-            <!-- ==================== NODE 1 MCU: ESP32-C3 ==================== -->
-            <g transform="translate(204, 70)">
-                <rect width="154" height="320" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
-                <rect width="154" height="32" rx="6" fill="#083344"/>
-                <text x="16" y="20" fill="#22d3ee" font-size="12" font-weight="bold">ESP32-C3 NODE</text>
+                        <!-- ==================== NODE 1 MCU: ESP32-C3 ==================== -->
+                        <g transform="translate(204, 70)">
+                            <rect width="154" height="320" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+                            <rect width="154" height="32" rx="6" fill="#083344"/>
+                            <text x="16" y="20" fill="#22d3ee" font-size="12" font-weight="bold">ESP32-C3 NODE</text>
 
-                <!-- Left Side Pins (Sensors / Indicators) -->
-                <circle cx="0" cy="42" r="3.5" fill="#facc15"/>
-                <text x="10" y="46" fill="#facc15" font-size="10">GPIO 0 (ADC)</text>
+                            <!-- Left Side Pins (Sensors / Indicators) -->
+                            <circle cx="0" cy="42" r="3.5" fill="#facc15"/>
+                            <text x="10" y="46" fill="#facc15" font-size="10">GPIO 0 (ADC)</text>
 
-                <circle cx="0" cy="68" r="3.5" fill="#94a3b8"/>
-                <text x="10" y="72" fill="#cbd5e1" font-size="10">GPIO 9 (TRIG)</text>
+                            <circle cx="0" cy="68" r="3.5" fill="#94a3b8"/>
+                            <text x="10" y="72" fill="#cbd5e1" font-size="10">GPIO 9 (TRIG)</text>
 
-                <circle cx="0" cy="94" r="3.5" fill="#4ade80"/>
-                <text x="10" y="98" fill="#4ade80" font-size="10">GPIO 8 (LED)</text>
+                            <circle cx="0" cy="94" r="3.5" fill="#4ade80"/>
+                            <text x="10" y="98" fill="#4ade80" font-size="10">GPIO 8 (LED)</text>
 
-                <!-- Wireless Radio Badge -->
-                <rect x="14" y="136" width="126" height="48" rx="5" fill="#1e293b" stroke="#06b6d4" stroke-width="1"/>
-                <text x="24" y="156" fill="#22d3ee" font-size="10" font-weight="bold">2.4GHz Wi-Fi</text>
-                <text x="24" y="172" fill="#94a3b8" font-size="9">ESP-NOW Peer TX</text>
+                            <!-- Wireless Radio Badge -->
+                            <rect x="14" y="136" width="126" height="48" rx="5" fill="#1e293b" stroke="#06b6d4" stroke-width="1"/>
+                            <text x="24" y="156" fill="#22d3ee" font-size="10" font-weight="bold">2.4GHz Wi-Fi</text>
+                            <text x="24" y="172" fill="#94a3b8" font-size="9">ESP-NOW Peer TX</text>
 
-                <!-- Right Side Wireless & Ground -->
-                <text x="76" y="218" fill="#22d3ee" font-size="10">RF LINK</text>
-                <circle cx="154" cy="214" r="4" fill="#22d3ee"/>
+                            <!-- Right Side Wireless & Ground -->
+                            <text x="76" y="218" fill="#22d3ee" font-size="10">RF LINK</text>
+                            <circle cx="154" cy="214" r="4" fill="#22d3ee"/>
 
-                <text x="98" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
-                <circle cx="154" cy="292" r="4" fill="#64748b"/>
-            </g>
+                            <text x="98" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
+                            <circle cx="154" cy="292" r="4" fill="#64748b"/>
+                        </g>
 
-            <!-- Wiring: Grid Sensor to ESP32-C3 -->
-            <line x1="172" y1="112" x2="200" y2="112" stroke="#facc15" stroke-width="1.6" marker-end="url(#arrow-yellow)"/>
-            <line x1="172" y1="138" x2="200" y2="138" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
-            <line x1="204" y1="164" x2="176" y2="164" stroke="#4ade80" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+                        <!-- Wiring: Grid Sensor to ESP32-C3 -->
+                        <line x1="172" y1="112" x2="200" y2="112" stroke="#facc15" stroke-width="1.6" marker-end="url(#arrow-yellow)"/>
+                        <line x1="172" y1="138" x2="200" y2="138" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+                        <line x1="204" y1="164" x2="176" y2="164" stroke="#4ade80" stroke-width="1.6" marker-end="url(#arrow-green)"/>
 
-            <!-- ==================== NODE 2 MCU: ESP32-S3 MASTER ==================== -->
-            <g transform="translate(412, 70)">
-                <rect width="176" height="320" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
-                <rect width="176" height="32" rx="6" fill="#083344"/>
-                <text x="16" y="20" fill="#22d3ee" font-size="12" font-weight="bold">ESP32-S3 MASTER</text>
+                        <!-- ==================== NODE 2 MCU: ESP32-S3 MASTER ==================== -->
+                        <g transform="translate(412, 70)">
+                            <rect width="176" height="320" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+                            <rect width="176" height="32" rx="6" fill="#083344"/>
+                            <text x="16" y="20" fill="#22d3ee" font-size="12" font-weight="bold">ESP32-S3 MASTER</text>
 
-                <!-- Left Side: ESP-NOW Receiver -->
-                <circle cx="0" cy="214" r="4" fill="#22d3ee"/>
-                <text x="10" y="218" fill="#22d3ee" font-size="10">ESP-NOW RX</text>
+                            <!-- Left Side: ESP-NOW Receiver -->
+                            <circle cx="0" cy="214" r="4" fill="#22d3ee"/>
+                            <text x="10" y="218" fill="#22d3ee" font-size="10">ESP-NOW RX</text>
 
-                <!-- Center: OLED Display Status Badge -->
-                <rect x="14" y="48" width="148" height="66" rx="5" fill="#1e293b" stroke="#334155"/>
-                <text x="22" y="66" fill="#f8fafc" font-size="10" font-weight="bold">0.96" I2C OLED</text>
-                <text x="22" y="82" fill="#facc15" font-size="9">SDA: GPIO 8 | SCL: 9</text>
-                <text x="22" y="98" fill="#94a3b8" font-size="9">Live Source &amp; Fault UI</text>
+                            <!-- Center: OLED Display Status Badge -->
+                            <rect x="14" y="48" width="148" height="66" rx="5" fill="#1e293b" stroke="#334155"/>
+                            <text x="22" y="66" fill="#f8fafc" font-size="10" font-weight="bold">0.96" I2C OLED</text>
+                            <text x="22" y="82" fill="#facc15" font-size="9">SDA: GPIO 8 | SCL: 9</text>
+                            <text x="22" y="98" fill="#94a3b8" font-size="9">Live Source &amp; Fault UI</text>
 
-                <!-- Right Side: UART Link to UNO R3 -->
-                <text x="90" y="156" fill="#e879f9" font-size="10">GPIO 17 (TX)</text>
-                <circle cx="176" cy="152" r="4" fill="#e879f9"/>
+                            <!-- Right Side: UART Link to UNO R3 -->
+                            <text x="90" y="156" fill="#e879f9" font-size="10">GPIO 17 (TX)</text>
+                            <circle cx="176" cy="152" r="4" fill="#e879f9"/>
 
-                <text x="90" y="186" fill="#facc15" font-size="10">GPIO 18 (RX)</text>
-                <circle cx="176" cy="182" r="4" fill="#facc15"/>
+                            <text x="90" y="186" fill="#facc15" font-size="10">GPIO 18 (RX)</text>
+                            <circle cx="176" cy="182" r="4" fill="#facc15"/>
 
-                <!-- Ground Pins -->
-                <circle cx="0" cy="292" r="4" fill="#64748b"/>
-                <text x="10" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
+                            <!-- Ground Pins -->
+                            <circle cx="0" cy="292" r="4" fill="#64748b"/>
+                            <text x="10" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
 
-                <text x="120" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
-                <circle cx="176" cy="292" r="4" fill="#64748b"/>
-            </g>
+                            <text x="120" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
+                            <circle cx="176" cy="292" r="4" fill="#64748b"/>
+                        </g>
 
-            <!-- ==================== WIRELESS BRIDGE: C3 -> S3 ==================== -->
-            <line x1="358" y1="284" x2="408" y2="284" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrow-cyan)"/>
-            <rect x="342" y="254" width="84" height="20" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/>
-            <text x="384" y="267" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="bold">ESP-NOW</text>
+                        <!-- ==================== WIRELESS BRIDGE: C3 -> S3 ==================== -->
+                        <line x1="358" y1="284" x2="408" y2="284" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrow-cyan)"/>
+                        <rect x="342" y="254" width="84" height="20" rx="4" fill="#0f172a" stroke="#22d3ee" stroke-width="1"/>
+                        <text x="384" y="267" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="bold">ESP-NOW</text>
 
-            <!-- ==================== NODE 3 MCU: ARDUINO UNO R3 ==================== -->
-            <g transform="translate(642, 70)">
-                <rect width="144" height="320" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
-                <rect width="144" height="32" rx="6" fill="#083344"/>
-                <text x="14" y="20" fill="#22d3ee" font-size="12" font-weight="bold">ARDUINO UNO R3</text>
+                        <!-- ==================== NODE 3 MCU: ARDUINO UNO R3 ==================== -->
+                        <g transform="translate(642, 70)">
+                            <rect width="144" height="320" rx="8" fill="#0f172a" stroke="#06b6d4" stroke-width="2"/>
+                            <rect width="144" height="32" rx="6" fill="#083344"/>
+                            <text x="14" y="20" fill="#22d3ee" font-size="12" font-weight="bold">ARDUINO UNO R3</text>
 
-                <!-- Left Side: UART Pins -->
-                <circle cx="0" cy="152" r="4" fill="#e879f9"/>
-                <text x="10" y="156" fill="#e879f9" font-size="10">D0 / RX</text>
+                            <!-- Left Side: UART Pins -->
+                            <circle cx="0" cy="152" r="4" fill="#e879f9"/>
+                            <text x="10" y="156" fill="#e879f9" font-size="10">D0 / RX</text>
 
-                <circle cx="0" cy="182" r="4" fill="#facc15"/>
-                <text x="10" y="186" fill="#facc15" font-size="10">D1 / TX</text>
+                            <circle cx="0" cy="182" r="4" fill="#facc15"/>
+                            <text x="10" y="186" fill="#facc15" font-size="10">D1 / TX</text>
 
-                <!-- Logic Level Note -->
-                <rect x="12" y="206" width="120" height="38" rx="4" fill="#1e293b" stroke="#334155"/>
-                <text x="20" y="222" fill="#cbd5e1" font-size="9" font-weight="bold">5V TTL / 3.3V</text>
-                <text x="20" y="235" fill="#94a3b8" font-size="8">V-Divider on S3 RX</text>
+                            <!-- Logic Level Note -->
+                            <rect x="12" y="206" width="120" height="38" rx="4" fill="#1e293b" stroke="#334155"/>
+                            <text x="20" y="222" fill="#cbd5e1" font-size="9" font-weight="bold">5V TTL / 3.3V</text>
+                            <text x="20" y="235" fill="#94a3b8" font-size="8">V-Divider on S3 RX</text>
 
-                <!-- Right Side: Relay & Buzzer Outputs -->
-                <text x="74" y="102" fill="#4ade80" font-size="10">D7 (RLY)</text>
-                <circle cx="144" cy="98" r="4" fill="#4ade80"/>
+                            <!-- Right Side: Relay & Buzzer Outputs -->
+                            <text x="74" y="102" fill="#4ade80" font-size="10">D7 (RLY)</text>
+                            <circle cx="144" cy="98" r="4" fill="#4ade80"/>
 
-                <text x="74" y="138" fill="#facc15" font-size="10">D8 (BUZ)</text>
-                <circle cx="144" cy="134" r="4" fill="#facc15"/>
+                            <text x="74" y="138" fill="#facc15" font-size="10">D8 (BUZ)</text>
+                            <circle cx="144" cy="134" r="4" fill="#facc15"/>
 
-                <!-- Ground Pin -->
-                <circle cx="0" cy="292" r="4" fill="#64748b"/>
-                <text x="10" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
-            </g>
+                            <!-- Ground Pin -->
+                            <circle cx="0" cy="292" r="4" fill="#64748b"/>
+                            <text x="10" y="296" fill="#94a3b8" font-size="10" font-weight="bold">GND</text>
+                        </g>
 
-            <!-- ==================== WIRED UART BRIDGE: S3 -> UNO R3 ==================== -->
-            <line x1="588" y1="222" x2="638" y2="222" stroke="#e879f9" stroke-width="2" marker-end="url(#arrow-magenta)"/>
-            <line x1="642" y1="252" x2="592" y2="252" stroke="#facc15" stroke-width="2" marker-end="url(#arrow-yellow)"/>
-            <rect x="582" y="192" width="66" height="20" rx="4" fill="#0f172a" stroke="#e879f9" stroke-width="1"/>
-            <text x="615" y="205" text-anchor="middle" fill="#e879f9" font-size="9" font-weight="bold">UART</text>
+                        <!-- ==================== WIRED UART BRIDGE: S3 -> UNO R3 ==================== -->
+                        <line x1="588" y1="222" x2="638" y2="222" stroke="#e879f9" stroke-width="2" marker-end="url(#arrow-magenta)"/>
+                        <line x1="642" y1="252" x2="592" y2="252" stroke="#facc15" stroke-width="2" marker-end="url(#arrow-yellow)"/>
+                        <rect x="582" y="192" width="66" height="20" rx="4" fill="#0f172a" stroke="#e879f9" stroke-width="1"/>
+                        <text x="615" y="205" text-anchor="middle" fill="#e879f9" font-size="9" font-weight="bold">UART</text>
 
-            <!-- ==================== NODE 3 ACTUATORS: 5V RELAY & BUZZER ==================== -->
-            <g transform="translate(812, 82)">
-                <rect width="120" height="126" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-                <rect width="120" height="24" rx="5" fill="#1e293b"/>
-                <text x="10" y="16" fill="#f8fafc" font-size="11" font-weight="bold">ATS RELAY</text>
+                        <!-- ==================== NODE 3 ACTUATORS: 5V RELAY & BUZZER ==================== -->
+                        <g transform="translate(812, 82)">
+                            <rect width="120" height="126" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                            <rect width="120" height="24" rx="5" fill="#1e293b"/>
+                            <text x="10" y="16" fill="#f8fafc" font-size="11" font-weight="bold">ATS RELAY</text>
 
-                <circle cx="0" cy="48" r="3.5" fill="#4ade80"/>
-                <text x="10" y="52" fill="#4ade80" font-size="10">IN (5V)</text>
+                            <circle cx="0" cy="48" r="3.5" fill="#4ade80"/>
+                            <text x="10" y="52" fill="#4ade80" font-size="10">IN (5V)</text>
 
-                <text x="10" y="76" fill="#cbd5e1" font-size="9">NC: MAIN GRID</text>
-                <text x="10" y="94" fill="#22d3ee" font-size="9">NO: BACKUP INV</text>
-                <text x="10" y="114" fill="#64748b" font-size="8">COM -&gt; Critical Load</text>
-            </g>
+                            <text x="10" y="76" fill="#cbd5e1" font-size="9">NC: MAIN GRID</text>
+                            <text x="10" y="94" fill="#22d3ee" font-size="9">NO: BACKUP INV</text>
+                            <text x="10" y="114" fill="#64748b" font-size="8">COM -&gt; Critical Load</text>
+                        </g>
 
-            <g transform="translate(812, 224)">
-                <rect width="120" height="68" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-                <rect width="120" height="22" rx="5" fill="#1e293b"/>
-                <text x="10" y="15" fill="#f8fafc" font-size="10" font-weight="bold">ALARM BUZZER</text>
+                        <g transform="translate(812, 224)">
+                            <rect width="120" height="68" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                            <rect width="120" height="22" rx="5" fill="#1e293b"/>
+                            <text x="10" y="15" fill="#f8fafc" font-size="10" font-weight="bold">ALARM BUZZER</text>
 
-                <circle cx="0" cy="44" r="3.5" fill="#facc15"/>
-                <text x="10" y="48" fill="#facc15" font-size="10">SIG (5V)</text>
-            </g>
+                            <circle cx="0" cy="44" r="3.5" fill="#facc15"/>
+                            <text x="10" y="48" fill="#facc15" font-size="10">SIG (5V)</text>
+                        </g>
 
-            <!-- Wiring: UNO R3 to Relay & Buzzer -->
-            <line x1="786" y1="168" x2="808" y2="168" stroke="#4ade80" stroke-width="2" marker-end="url(#arrow-green)"/>
-            <line x1="786" y1="204" x2="808" y2="204" stroke="#facc15" stroke-width="1.8" marker-end="url(#arrow-yellow)"/>
+                        <!-- Wiring: UNO R3 to Relay & Buzzer -->
+                        <line x1="786" y1="168" x2="808" y2="168" stroke="#4ade80" stroke-width="2" marker-end="url(#arrow-green)"/>
+                        <line x1="786" y1="204" x2="808" y2="204" stroke="#facc15" stroke-width="1.8" marker-end="url(#arrow-yellow)"/>
 
-            <!-- ==================== COMMON GROUND BUS ==================== -->
-            <line x1="358" y1="362" x2="412" y2="362" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
-            <line x1="588" y1="362" x2="642" y2="362" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
-            <rect x="444" y="408" width="132" height="22" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
-            <text x="510" y="422" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="bold">COMMON GND BUS</text>
+                        <!-- ==================== COMMON GROUND BUS ==================== -->
+                        <line x1="358" y1="362" x2="412" y2="362" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+                        <line x1="588" y1="362" x2="642" y2="362" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+                        <rect x="444" y="408" width="132" height="22" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+                        <text x="510" y="422" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="bold">COMMON GND BUS</text>
 
-            <!-- ==================== BOTTOM LEGEND / TELEMETRY BAR ==================== -->
-            <rect x="16" y="478" width="928" height="62" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+                        <!-- ==================== BOTTOM LEGEND / TELEMETRY BAR ==================== -->
+                        <rect x="16" y="478" width="928" height="62" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
 
-            <circle cx="42" cy="509" r="5" fill="#facc15"/>
-            <text x="54" y="513" fill="#cbd5e1" font-size="10">Grid Sense (ADC / Fault Trigger)</text>
+                        <circle cx="42" cy="509" r="5" fill="#facc15"/>
+                        <text x="54" y="513" fill="#cbd5e1" font-size="10">Grid Sense (ADC / Fault Trigger)</text>
 
-            <circle cx="275" cy="509" r="5" fill="#22d3ee"/>
-            <text x="287" y="513" fill="#cbd5e1" font-size="10">ESP-NOW Wireless Telemetry</text>
+                        <circle cx="275" cy="509" r="5" fill="#22d3ee"/>
+                        <text x="287" y="513" fill="#cbd5e1" font-size="10">ESP-NOW Wireless Telemetry</text>
 
-            <circle cx="495" cy="509" r="5" fill="#e879f9"/>
-            <text x="507" y="513" fill="#cbd5e1" font-size="10">UART Failover Command</text>
+                        <circle cx="495" cy="509" r="5" fill="#e879f9"/>
+                        <text x="507" y="513" fill="#cbd5e1" font-size="10">UART Failover Command</text>
 
-            <circle cx="695" cy="509" r="5" fill="#4ade80"/>
-            <text x="707" y="513" fill="#cbd5e1" font-size="10">5V SPDT Relay Actuation</text>
-        </svg>
-    </div>
-</div>
+                        <circle cx="695" cy="509" r="5" fill="#4ade80"/>
+                        <text x="707" y="513" fill="#cbd5e1" font-size="10">5V SPDT Relay Actuation</text>
+                    </svg>
+                </div>
+            </div>
 
             <!-- Final Source Codes Section -->
-            <section class="bg-dark p-6 md:p-8 rounded-xl border border-slate-800">
-                <h2 class="text-2xl font-bold text-white mb-4 flex items-center">
-                    <span class="text-accent font-mono mr-3">06.</span> Firmware Source Code
+            <section id="firmware" class="bg-dark p-6 md:p-8 rounded-xl border border-slate-800">
+                <h2 class="text-2xl font-bold text-white mb-4 flex flex-wrap items-center gap-2">
+                    <span class="text-accent font-mono mr-1">06.</span> Firmware Source Code
                 </h2>
                 <p class="text-slate-400 mb-8 leading-relaxed">
                     The complete firmware for both the Primary Power Monitor Node (S3) and the Failover Actuator Node (C3) is organized cleanly in the repository's dedicated firmware directory.
                 </p>
                 <div class="space-y-4">
                     <!-- S3 Node File Card -->
-                    <div class="bg-slate-900 p-4 sm:p-5 rounded-lg border border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div class="flex items-center space-x-3 overflow-hidden">
+                    <div class="bg-slate-900 p-4 sm:p-5 rounded-lg border border-slate-700 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-3 min-w-0">
                             <i class="fas fa-file-code text-accent text-2xl flex-shrink-0"></i>
-                            <div class="overflow-hidden">
-                                <h3 class="text-white font-mono font-semibold text-sm sm:text-base">MasterDiagnosticNodeCodeS3.ino</h3>
-                                <p class="text-slate-400 text-xs">Primary Power Monitor & HMI Telemetry Node (ESP32-S3)</p>
+                            <div class="min-w-0">
+                                <h3 class="text-white font-mono font-semibold text-sm sm:text-base break-all">MasterDiagnosticNodeCodeS3.ino</h3>
+                                <p class="text-slate-400 text-xs">Primary Power Monitor &amp; HMI Telemetry Node (ESP32-S3)</p>
                             </div>
                         </div>
-                        <a href="https://github.com/Eazino10/Eazino10.github.io/blob/main/failover simulator/MasterDiagnosticNodeCodeS3.ino" target="_blank" class="w-full sm:w-auto flex-shrink-0 bg-dark hover:bg-slate-800 text-slate-300 hover:text-white font-mono py-2.5 px-5 rounded-md border border-slate-600 hover:border-accent transition duration-300 text-sm text-center">
+                        <a href="https://github.com/Eazino10/Eazino10.github.io/blob/main/failover simulator/MasterDiagnosticNodeCodeS3.ino" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex-shrink-0 bg-dark hover:bg-slate-800 text-slate-300 hover:text-white font-mono py-2.5 px-5 rounded-md border border-slate-600 hover:border-accent transition duration-300 text-sm text-center">
                             <i class="fab fa-github mr-2"></i>View Code
                         </a>
                     </div>
 
                     <!-- C3 Node File Card -->
-                    <div class="bg-slate-900 p-4 sm:p-5 rounded-lg border border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div class="flex items-center space-x-3 overflow-hidden">
+                    <div class="bg-slate-900 p-4 sm:p-5 rounded-lg border border-slate-700 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-3 min-w-0">
                             <i class="fas fa-file-code text-accent text-2xl flex-shrink-0"></i>
-                            <div class="overflow-hidden">
-                                <h3 class="text-white font-mono font-semibold text-sm sm:text-base">TargetTransponderNodeCodeC3.ino</h3>
-                                <p class="text-slate-400 text-xs">Failover Actuator & Relay Control Node (ESP32-C3)</p>
+                            <div class="min-w-0">
+                                <h3 class="text-white font-mono font-semibold text-sm sm:text-base break-all">TargetTransponderNodeCodeC3.ino</h3>
+                                <p class="text-slate-400 text-xs">Failover Actuator &amp; Relay Control Node (ESP32-C3)</p>
                             </div>
                         </div>
-                        <a href="https://github.com/Eazino10/Eazino10.github.io/blob/main/failover simulator/TargetTransponderNodeCodeC3.ino" target="_blank" class="w-full sm:w-auto flex-shrink-0 bg-dark hover:bg-slate-800 text-slate-300 hover:text-white font-mono py-2.5 px-5 rounded-md border border-slate-600 hover:border-accent transition duration-300 text-sm text-center">
+                        <a href="https://github.com/Eazino10/Eazino10.github.io/blob/main/failover simulator/TargetTransponderNodeCodeC3.ino" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex-shrink-0 bg-dark hover:bg-slate-800 text-slate-300 hover:text-white font-mono py-2.5 px-5 rounded-md border border-slate-600 hover:border-accent transition duration-300 text-sm text-center">
                             <i class="fab fa-github mr-2"></i>View Code
                         </a>
                     </div>
                 </div>
 
                 <!-- Whole Folder Link Button -->
-                <div class="mt-8 pt-6 border-t border-slate-800 text-center">
-                    <a href="https://github.com/Eazino10/Eazino10.github.io/tree/main/failover simulator" target="_blank" class="inline-flex items-center justify-center bg-accent hover:bg-accentHover text-white font-semibold py-3 px-8 rounded-lg transition duration-300 shadow-[0_0_15px_rgba(6,182,212,0.4)] text-sm w-full sm:w-auto">
-                        <i class="fab fa-github text-xl mr-3"></i> View Full Firmware Folder on GitHub
+                <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-center">
+                    <a href="https://github.com/Eazino10/Eazino10.github.io/tree/main/failover simulator" target="_blank" rel="noopener noreferrer" class="inline-flex flex-wrap items-center justify-center gap-2 bg-accent hover:bg-accentHover text-slate-950 font-semibold py-3 px-6 rounded-lg transition duration-300 text-sm">
+                        <i class="fab fa-github text-base"></i>
+                        <span>Browse Full Failover Simulator Folder</span>
                     </a>
                 </div>
             </section>
@@ -484,14 +493,9 @@
     </main>
 
     <!-- Footer -->
-    <footer class="py-8 bg-darker border-t border-slate-800 text-center">
-        <p class="text-slate-500 font-mono text-sm">
-            &copy; <span id="year"></span> Olusegun Israel Olajire. All rights reserved.
-        </p>
+    <footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm">
+        <p>&copy; 2026 Olusegun Israel Olajire. Built with HTML &amp; Tailwind CSS.</p>
     </footer>
 
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
 </body>
 </html>
