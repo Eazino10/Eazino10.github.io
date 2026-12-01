@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOC Syslog Parser &amp; Brute-Force Anomaly Detector | Eazi</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #0f172a;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 0 20px;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 40px 0 80px;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-nav a:hover { text-decoration: underline; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 36px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #0369a1; }
+    .btn-danger {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+    .btn-danger:hover { background: #b91c1c; }
+
+    section { margin-bottom: 40px; }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Simulated SOC Console */
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      font-family: ui-monospace, monospace;
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sev-high { color: var(--amber); font-weight: 700; }
+    .sev-crit { color: var(--red); font-weight: 700; }
+
+    .log-terminal {
+      background: #060913;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      height: 150px;
+      overflow-y: auto;
+    }
+
+    pre {
+      background: #060913;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .steps li {
+      margin-left: 20px;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .steps strong { color: var(--text); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html">&larr; Back to All Projects</a>
+      <span>Project #04 &bull; Security &amp; Systems</span>
+    </nav>
+
+    <div class="hero">
+      <div class="pill">Network Security &amp; Backend Engineering</div>
+      <h1>SOC Syslog Parser &amp; Brute-Force Anomaly Detector</h1>
+      <p class="lead">
+        A multi-threaded Java desktop security monitoring engine that tails live authentication logs in real time, detects SSH brute-force attacks using a 60-second sliding-window algorithm, generates automated firewall block rules, and persists incidents to a normalized MySQL database with automatic CSV failover.
+      </p>
+      <div class="tech-row">
+        <span class="tag">Java (JDK 17+)</span>
+        <span class="tag">Java Swing</span>
+        <span class="tag">MySQL &amp; JDBC</span>
+        <span class="tag">ConcurrentHashMap</span>
+        <span class="tag">Regex Parsing</span>
+        <span class="tag">Eclipse IDE</span>
+      </div>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/YOUR_GITHUB_USERNAME/soc-syslog-anomaly-detector" target="_blank">View Repository on GitHub</a>
+        <a class="btn" href="#architecture">System Architecture</a>
+        <a class="btn" href="#sql-schema">Database Schema</a>
+      </div>
+    </div>
+
+    <section id="architecture">
+      <h2>Core Engineering Architecture</h2>
+      <div class="grid-3">
+        <div class="feature-card">
+          <h3>1. Asynchronous Syslog Tailer</h3>
+          <p>
+            A dedicated daemon worker thread monitors <code>auth_events.log</code> via <code>RandomAccessFile</code> byte offsets, parsing incoming SSH/authentication entries with compiled Regular Expressions without blocking the Swing UI thread.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>2. 60s Sliding-Window Detector</h3>
+          <p>
+            Maintains thread-safe per-IP event queues (<code>ConcurrentHashMap&lt;String, Deque&lt;Instant&gt;&gt;</code>), evicting expired timestamps outside the 60-second window and escalating bursts at 5 (<strong>HIGH</strong>) and 10+ (<strong>CRITICAL</strong>) failed logins.
+          </p>
+        </div>
+        <div class="feature-card">
+          <h3>3. Dual SQL + CSV Persistence</h3>
+          <p>
+            Executes parameterized JDBC <code>PreparedStatement</code> inserts into normalized MySQL tables (<code>security_alerts</code> and <code>blocked_ips</code>) while maintaining a local CSV audit trail for zero-data-loss resilience.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="interactive-demo">
+      <h2>Interactive Detection Preview</h2>
+      <div class="demo-box">
+        <div class="demo-header">
+          <span class="status-dot">&#9679; Engine Status: ACTIVE | Window: 60s | Storage: MySQL + CSV</span>
+          <button class="btn btn-danger" onclick="runDemoAttack()">Trigger Simulated Brute-Force Burst</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Alert ID</th>
+              <th>Source IP</th>
+              <th>Target User</th>
+              <th>Severity</th>
+              <th>Attempts (60s)</th>
+              <th>Generated Firewall Rule</th>
+            </tr>
+          </thead>
+          <tbody id="demo-table-body">
+            <tr>
+              <td>#1</td>
+              <td>185.220.101.42</td>
+              <td>root</td>
+              <td class="sev-high">HIGH</td>
+              <td>5</td>
+              <td><code>iptables -A INPUT -s 185.220.101.42 -j DROP</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="log-terminal" id="demo-terminal">
+          <div>[INFO] Storage: CONNECTED (MySQL + CSV)</div>
+          <div>2026-12-01T18:55:10Z noc-gateway-01 sshd[4102]: Accepted password for eazi from 10.0.12.14 port 51200 ssh2</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sql-schema">
+      <h2>Normalized MySQL Schema</h2>
+      <pre>CREATE DATABASE IF NOT EXISTS soc_log_monitor;
+USE soc_log_monitor;
+
+CREATE TABLE IF NOT EXISTS security_alerts (
+    alert_id INT AUTO_INCREMENT PRIMARY KEY,
+    detected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    source_ip VARCHAR(45) NOT NULL,
+    target_user VARCHAR(64) NOT NULL,
+    service_name VARCHAR(32) NOT NULL,
+    severity ENUM('MEDIUM', 'HIGH', 'CRITICAL') NOT NULL,
+    attempt_count INT NOT NULL,
+    firewall_rule VARCHAR(128) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS blocked_ips (
+    ip_address VARCHAR(45) PRIMARY KEY,
+    blocked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    reason VARCHAR(128) NOT NULL,
+    status ENUM('ACTIVE_BLOCK', 'RELEASED') DEFAULT 'ACTIVE_BLOCK'
+);</pre>
+    </section>
+
+    <section id="setup">
+      <h2>Local Setup &amp; Execution</h2>
+      <ol class="steps">
+        <li><strong>Initialize MySQL:</strong> Run <code>soc_log_monitor.sql</code> in MySQL Workbench to create the database and relational tables.</li>
+        <li><strong>Configure Eclipse Classpath:</strong> Add <code>mysql-connector-j</code> JAR under <em>Project &rarr; Build Path &rarr; Classpath</em>.</li>
+        <li><strong>Set Credentials &amp; Run:</strong> Update <code>DB_PASS</code> in <code>SocLogAnomalyDetector.java</code> and launch the Swing console to monitor live logs or simulate traffic bursts.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Developed by Eazi &bull; University of Lagos (Computer Engineering)</p>
+    </footer>
+  </div>
+
+  <script>
+    let alertCounter = 2;
+    function runDemoAttack() {
+      const ips = ["45.155.205.91", "103.84.192.17", "194.26.135.88"];
+      const ip = ips[Math.floor(Math.random() * ips.length)];
+      const term = document.getElementById("demo-terminal");
+      const tbody = document.getElementById("demo-table-body");
+
+      for (let i = 1; i <= 10; i++) {
+        const user = i % 2 === 0 ? "root" : "admin";
+        const line = document.createElement("div");
+        line.textContent = `${new Date().toISOString()} noc-gateway-01 sshd[${3000 + i}]: Failed password for invalid user ${user} from ${ip} port ${50000 + i} ssh2`;
+        term.appendChild(line);
+      }
+
+      const alertLine = document.createElement("div");
+      alertLine.style.color = "#ef4444";
+      alertLine.textContent = `>>> [ALERT CRITICAL] Blocked ${ip} (10 fails/60s) -> Persisted to MySQL ID #${alertCounter}`;
+      term.appendChild(alertLine);
+      term.scrollTop = term.scrollHeight;
+
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>#${alertCounter++}</td><td>${ip}</td><td>root</td><td class="sev-crit">CRITICAL</td><td>10</td><td><code>iptables -A INPUT -s ${ip} -j DROP</code></td>`;
+      tbody.prepend(row);
+    }
+  </script>
+</body>
+</html>
