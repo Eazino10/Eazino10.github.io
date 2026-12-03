@@ -30,23 +30,11 @@
         }
     </script>
     <style>
-        /* Custom scrollbar for a technical feel */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #020617; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155; 
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #06b6d4; 
-        }
-        .nav-link {
-            position: relative;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+        .nav-link { position: relative; }
         .nav-link::after {
             content: '';
             position: absolute;
@@ -57,9 +45,7 @@
             background-color: #06b6d4;
             transition: width 0.3s ease;
         }
-        .nav-link:hover::after {
-            width: 100%;
-        }
+        .nav-link:hover::after { width: 100%; }
     </style>
 </head>
 <body class="bg-darker text-slate-300 font-sans antialiased selection:bg-accent selection:text-white">
@@ -106,9 +92,9 @@
             <div class="md:w-3/5 space-y-6">
                 <p class="text-accent font-mono text-sm md:text-base">Hi, my name is</p>
                 <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight">Olusegun Israel Olajire.</h1>
-                <h2 class="text-3xl md:text-5xl font-bold text-slate-400">I build hardware & software systems.</h2>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-400">I build hardware &amp; software systems.</h2>
                 <p class="text-lg text-slate-400 max-w-xl leading-relaxed">
-                    I'm a Computer Engineering student specializing in embedded systems, hardware prototyping, and algorithmic trading. I bridge the gap between low-level microcontrollers and high-level software logic.
+                    I'm a Computer Engineering student specializing in embedded systems, network infrastructure monitoring, and algorithmic trading. I bridge the gap between low-level microcontrollers and high-level software logic.
                 </p>
                 <div class="flex space-x-4 pt-4">
                     <a href="#projects" class="bg-accent hover:bg-accentHover text-white font-semibold py-3 px-6 rounded-lg transition duration-300 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
@@ -121,7 +107,6 @@
                 </div>
             </div>
             <div class="md:w-2/5 mt-12 md:mt-0 flex justify-center">
-                <!-- Abstract tech graphic placeholder -->
                 <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-2 border-dashed border-slate-700 flex items-center justify-center animate-[spin_20s_linear_infinite]">
                     <div class="absolute w-48 h-48 md:w-60 md:h-60 rounded-full border border-accent flex items-center justify-center animate-[spin_15s_linear_infinite_reverse]">
                         <i class="fas fa-microchip text-6xl text-slate-500 animate-none"></i>
@@ -141,13 +126,13 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div class="space-y-4 text-slate-400 leading-relaxed">
                     <p>
-                        Hello! I'm Olusegun Israel Olajire, a 400-level Computer Engineering student at the University of Lagos (UNILAG) with a strong passion for understanding how systems work from the silicon up to the software.
+                        Hello! I'm Olusegun Israel Olajire, a Computer Engineering student at the University of Lagos (UNILAG) with a strong passion for understanding how systems work from the silicon up to the software.
                     </p>
                     <p>
-                        My focus lies heavily in embedded systems, where I design multi-microcontroller networks and audio amplification circuits. I also have a keen interest in financial technologies, specifically developing automated algorithmic trading scripts using Pine Script and MQL5.
+                        My focus lies in embedded systems and enterprise infrastructure tooling—designing multi-microcontroller telemetry networks, protocol analyzers, and multi-threaded Java/SQL security monitors. I also develop automated algorithmic trading scripts in Pine Script and MQL5.
                     </p>
                     <p>
-                        I'm a methodical problem-solver always looking for opportunities to apply my technical proficiency in C++, microcontrollers, and system architecture to real-world challenges.
+                        I'm a methodical problem-solver always looking for opportunities to apply my technical proficiency in C++, Java, microcontrollers, and system architecture to real-world challenges.
                     </p>
                 </div>
                 <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
@@ -158,8 +143,8 @@
                             <ul class="space-y-1 text-slate-400">
                                 <li>▹ C / C++</li>
                                 <li>▹ Java</li>
-                                <li>▹ Pine Script</li>
-                                <li>▹ MQL5 / SQL</li>
+                                <li>▹ SQL</li>
+                                <li>▹ Pine Script / MQL5</li>
                             </ul>
                         </div>
                         <div>
@@ -167,13 +152,13 @@
                             <ul class="space-y-1 text-slate-400">
                                 <li>▹ ESP32 (S3, C3)</li>
                                 <li>▹ Arduino UNO</li>
-                                <li>▹ ESP-NOW</li>
+                                <li>▹ ESP-NOW / I2C / SPI</li>
                                 <li>▹ Circuit Design</li>
                             </ul>
                         </div>
                         <div class="col-span-2 mt-2">
                             <span class="text-accent block mb-1">Tools</span>
-                            <p class="text-slate-400 leading-tight">VS Code, Arduino IDE, MySQL, MetaTrader 5, TradingView</p>
+                            <p class="text-slate-400 leading-tight">VS Code, Eclipse, Arduino IDE, MySQL Workbench, MetaTrader 5, TradingView</p>
                         </div>
                     </div>
                 </div>
@@ -181,118 +166,119 @@
         </div>
     </section>
 
-  <!-- Projects Section -->
-<section id="projects" class="py-20 px-4">
-    <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 flex items-center">
-            <span class="text-accent font-mono text-xl md:text-2xl mr-3">02.</span> Featured Projects
-            <div class="ml-6 h-px bg-slate-700 flex-grow"></div>
-        </h2>
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 flex items-center">
+                <span class="text-accent font-mono text-xl md:text-2xl mr-3">02.</span> Featured Projects
+                <div class="ml-6 h-px bg-slate-700 flex-grow"></div>
+            </h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <!-- Project 1: Dual-MCU Logic Analyzer & Signal Generator -->
-            <div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
-                <div class="p-6 flex-grow">
-                    <div class="flex justify-between items-center mb-4">
-                        <i class="fas fa-wave-square text-3xl text-accent"></i>
-                        <a href="dual-mcu-logic-analyzer.html" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1: Dual-MCU Logic Analyzer & Signal Generator -->
+                <div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <i class="fas fa-wave-square text-3xl text-accent"></i>
+                            <a href="logic%20analyzer/dual-mcu-logic-analyzer.html" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">Dual-MCU Logic Analyzer &amp; Signal Generator</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            Dual-MCU debugging workbench built with ESP32-S3 and ESP32-D0WD-V3. Captures 4-channel waveforms via single-cycle GPIO register reads with real-time I2C, UART ASCII, and PWM decoding.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">Dual-MCU Logic Analyzer &amp; Signal Generator</h3>
-                    <p class="text-slate-400 text-sm mb-4">
-                        Dual-MCU debugging workbench built with ESP32-S3 and ESP32-D0WD-V3. Captures 4-channel waveforms via single-cycle GPIO register reads with real-time I2C, UART ASCII, and PWM decoding.
-                    </p>
+                    <div class="px-6 pb-6 mt-auto">
+                        <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
+                            <li class="bg-slate-800 px-2 py-1 rounded">ESP32-S3</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">I2C/UART/PWM</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">ST7735 TFT</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">C++</li>
+                        </ul>
+                        <a href="logic%20analyzer/dual-mcu-logic-analyzer.html" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
+                            <i class="fas fa-microchip mr-2"></i>Explore Project Page
+                        </a>
+                    </div>
                 </div>
-                <div class="px-6 pb-6 mt-auto">
-                    <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
-                        <li class="bg-slate-800 px-2 py-1 rounded">ESP32-S3</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">I2C/UART/PWM</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">ST7735 TFT</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">C++</li>
-                    </ul>
-                    <a href="https://eazino10.github.io/logic analyzer/dual-mcu-logic-analyzer.html" target="_blank" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
-                        <i class="fas fa-microchip mr-2"></i>Explore Project Page
-                    </a>
-                </div>
-            </div>
 
-            <!-- Project 2: Automated Power Failover Simulator -->
-            <div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
-                <div class="p-6 flex-grow">
-                    <div class="flex justify-between items-center mb-4">
-                        <i class="fas fa-bolt text-3xl text-accent"></i>
-                        <a href="automated-power-failover-simulator.html" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+                <!-- Project 2: Automated Power Failover Simulator -->
+                <div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <i class="fas fa-bolt text-3xl text-accent"></i>
+                            <a href="failover%20simulator/automated-power-failover-simulator.html" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">Automated Power Failover Simulator</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            Dual-node IoT telemetry system built with ESP32-S3 and ESP32-C3 using ESP-NOW. Simulates grid loss detection, RTT latency diagnostics, and automated relay failover for high-availability data centers.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">Automated Power Failover Simulator</h3>
-                    <p class="text-slate-400 text-sm mb-4">
-                        Dual-node IoT telemetry system built with ESP32-S3 and ESP32-C3 using ESP-NOW. Simulates grid loss detection and automated relay failover for high-availability data centers.
-                    </p>
-                </div>
-                <div class="px-6 pb-6 mt-auto">
-                    <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
-                        <li class="bg-slate-800 px-2 py-1 rounded">ESP32-S3/C3</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">ESP-NOW</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">Relays</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">C++</li>
-                    </ul>
-                    <a href="failover simulator/automated-power-failover-simulator.html" target="_blank" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
-                        <i class="fas fa-microchip mr-2"></i>Explore Project Page
-                    </a>
-                </div>
-            </div>
-            
-           <!-- Project 3: Standalone Audio Amplifier & Bluetooth Receiver -->
-            <div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
-                <div class="p-6 flex-grow">
-                    <div class="flex justify-between items-center mb-4">
-                        <i class="fas fa-volume-up text-3xl text-accent"></i>
-                        <a href="https://github.com/Eazino10" target="_blank" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+                    <div class="px-6 pb-6 mt-auto">
+                        <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
+                            <li class="bg-slate-800 px-2 py-1 rounded">ESP32-S3/C3</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">ESP-NOW</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">Relays</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">C++</li>
+                        </ul>
+                        <a href="failover%20simulator/automated-power-failover-simulator.html" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
+                            <i class="fas fa-microchip mr-2"></i>Explore Project Page
+                        </a>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">Standalone Audio Amplifier &amp; Bluetooth Receiver</h3>
-                    <p class="text-slate-400 text-sm mb-4">
-                        Discrete BJT transistor stereo audio power amplifier paired with an ESP32-based Bluetooth audio receiver for low-noise wireless audio streaming[cite: 2].
-                    </p>
                 </div>
-                <div class="px-6 pb-6 mt-auto">
-                    <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
-                        <li class="bg-slate-800 px-2 py-1 rounded">BJT Transistors</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">ESP32</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">Analog Audio</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">Bluetooth</li>
-                    </ul>
-                    <a href="https://github.com/Eazino10" target="_blank" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
-                        <i class="fas fa-microchip mr-2"></i>View Project Details
-                    </a>
-                </div>
-            </div>
-        <!-- Project #04: SOC Syslog Parser & Brute-Force Anomaly Detector -->
-<div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
-                <div class="p-6 flex-grow">
-                    <div class="flex justify-between items-center mb-4">
-                        <i class="fas fa-shield-halved text-3xl text-accent"></i>
-                        <a href="https://github.com/Eazino10" target="_blank" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+
+                <!-- Project 3: SOC Syslog Parser & Brute-Force Anomaly Detector -->
+                <div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <i class="fas fa-shield-alt text-3xl text-accent"></i>
+                            <a href="soc%20detector/soc-syslog-detector.html" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">SOC Syslog Parser &amp; Brute-Force Detector</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            Multi-threaded Java security monitoring desktop engine that tails live authentication logs and detects SSH brute-force attacks via a 60-second sliding-window algorithm with dual MySQL and CSV persistence.
+                        </p>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">SOC Syslog Parser &amp; Brute-Force Anomaly Detector</h3>
-                    <p class="text-slate-400 text-sm mb-4">
-                        Multi-threaded Java security engine that tails authentication logs in real time, detects SSH brute-force attacks with a 60-second sliding window, generates firewall rules, and logs incidents to MySQL with CSV failover.
-                    </p>
+                    <div class="px-6 pb-6 mt-auto">
+                        <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
+                            <li class="bg-slate-800 px-2 py-1 rounded">Java</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">MySQL / JDBC</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">Swing</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">Regex</li>
+                        </ul>
+                        <a href="soc%20detector/soc-syslog-detector.html" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
+                            <i class="fas fa-terminal mr-2"></i>Explore Project Page
+                        </a>
+                    </div>
                 </div>
-                <div class="px-6 pb-6 mt-auto">
-                    <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
-                        <li class="bg-slate-800 px-2 py-1 rounded">Java 17+</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">MySQL / JDBC</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">Swing</li>
-                        <li class="bg-slate-800 px-2 py-1 rounded">Regex</li>
-                    </ul>
-                    <a href="soc detector/soc-syslog-detector.html" target="_blank" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
-                        <i class="fas fa-microchip mr-2"></i>View Project Details
-                    </a>
+
+                <!-- Project 4: SCADA-Style Wireless Sensor Network -->
+                <div class="bg-dark rounded-xl border border-slate-800 overflow-hidden hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(6,182,212,0.3)] transition-all duration-300 flex flex-col h-full group">
+                    <div class="p-6 flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <i class="fas fa-network-wired text-3xl text-accent"></i>
+                            <a href="scada-project.html" class="text-slate-400 hover:text-accent transition-colors"><i class="fas fa-external-link-alt text-xl"></i></a>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">SCADA-Style Wireless Sensor Network</h3>
+                        <p class="text-slate-400 text-sm mb-4">
+                            Multi-microcontroller wireless telemetry and actuation network using ESP-NOW to link ESP32-S3 and ESP32-C3 sensor nodes with an Arduino UNO relay control node for low-latency remote switching.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 mt-auto">
+                        <ul class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mb-4">
+                            <li class="bg-slate-800 px-2 py-1 rounded">ESP-NOW</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">ESP32-S3/C3</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">Arduino UNO</li>
+                            <li class="bg-slate-800 px-2 py-1 rounded">5V Relays</li>
+                        </ul>
+                        <a href="scada-project.html" class="block w-full text-center bg-slate-800 hover:bg-slate-700 text-slate-300 py-2 rounded transition-colors text-sm font-medium">
+                            <i class="fas fa-microchip mr-2"></i>Explore Project Page
+                        </a>
+                    </div>
                 </div>
+
             </div>
-            
         </div>
-    </div>
-</section>
+    </section>
     
     <!-- Contact & Footer -->
     <section id="contact" class="py-20 bg-dark border-t border-slate-800 px-4">
@@ -307,7 +293,7 @@
             </a>
             
             <div class="flex justify-center space-x-6 mb-8">
-                <a href="https://github.com/Eazino1o" target="_blank" class="text-slate-400 hover:text-accent transition-colors text-2xl">
+                <a href="https://github.com/Eazino10" target="_blank" class="text-slate-400 hover:text-accent transition-colors text-2xl">
                     <i class="fab fa-github"></i>
                 </a>
                 <a href="https://linkedin.com/in/yourusername" target="_blank" class="text-slate-400 hover:text-accent transition-colors text-2xl">
@@ -318,7 +304,7 @@
                 </a>
             </div>
             <p class="text-slate-500 font-mono text-sm">
-                Designed & Built by Olusegun Israel Olajire <br>
+                Designed &amp; Built by Olusegun Israel Olajire <br>
                 &copy; <span id="year"></span>
             </p>
         </div>
@@ -326,10 +312,8 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // Set current year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Mobile menu toggle
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
 
@@ -337,7 +321,6 @@
             menu.classList.toggle('hidden');
         });
 
-        // Close mobile menu on link click
         const mobileLinks = menu.querySelectorAll('a');
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
@@ -345,7 +328,6 @@
             });
         });
 
-        // Add active state to navbar on scroll (Optional slight enhancement)
         const sections = document.querySelectorAll("section");
         const navLi = document.querySelectorAll(".nav-link");
         
